@@ -1,0 +1,28 @@
+try:
+    # Ask user input
+    username = input("Enter username: ")
+
+    # Possible error: age should be an integer
+    age = int(input("Enter age: "))
+
+    # If input is valid, save to file
+    with open("users.txt", "a") as file:
+        file.write(f"{username} - {age}\n")
+
+    print("\nData saved successfully!\n")
+
+    # Display all saved users
+    print("Saved Users:")
+    with open("users.txt", "r") as file:
+        for line in file:
+            print(line.strip())
+
+# Handle errors
+except ValueError:
+    print("Error: Age must be a number.")
+except Exception as e:
+    print("An unexpected error occurred:", e)
+
+# Always display
+finally:
+    print("\nSystem complete.")
